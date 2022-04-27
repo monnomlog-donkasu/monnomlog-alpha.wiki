@@ -1,1 +1,16 @@
-Welcome to the monnomlog-alpha wiki!
+## Styled System
+
+프롭스로 기본적인 스타일을 줄 수 있다.
+
+```ts
+import { Box } from "@chakra-ui/react"
+
+// m={2} refers to the value of `theme.space[2]`
+<Box m={2}>Tomato</Box>
+
+// You can also use custom values
+<Box maxW="960px" mx="auto" />
+
+// sets margin `8px` on all viewports and `12px` from the first breakpoint and up
+<Box m={[2, 3]} />
+```
