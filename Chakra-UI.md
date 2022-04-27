@@ -105,3 +105,5 @@ const breakpoints = {
 </Box>
 ```
 
+컬러 테마 만들기: Tools like Themera, Smart Swatch, Coolors or Palx are available to generate these palettes.
+
