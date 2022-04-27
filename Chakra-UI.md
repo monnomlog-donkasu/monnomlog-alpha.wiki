@@ -58,5 +58,50 @@ Chakra UI 에서는 로컬 스토리지에 컬러 모드 상태를 저장한다.
 
 컬러모드와 같은 테마는 `extendTheme` 에 config 를 적절히 잘 만들어서 넘긴 다음, `ChakraProvider` 에 잘 넣어주면 된다. 
 
-Chakra
-I
+Chakra UI 에서는 각종 값을 CSS variables 로 변환한다. 폰트 크기, 색깔 등등..
+
+Provider 의 cssVarsRoot 프롭스로 CSS variables 정의 위치를 변경시킬 수도 있다.
+
+각종 props 로 넣는 토큰을 새롭게 만들 수도 있다. 아래 참조.
+
+```tsx
+import { ChakraProvider, extendTheme } from '@chakra-ui/react'
+const customTheme = extendTheme({
+  semanticTokens: {
+    colors: {
+      error: 'red.500',
+      text: {
+        default: 'gray.900',
+        _dark: 'gray.50',
+      },
+    },
+  },
+})
+
+const App = () => (
+  <ChakraProvider theme={customTheme}>
+    <Text color='text'>
+      will be gray.900 in light mode and gray.50 in dark mode
+    </Text>
+  </ChakraProvider>
+)
+```
+
+`Text` 컴포넌트에 `text` 값이 들어간 것을 주목하라. 이 `text` 는 어디서 왔을까? 바로 customTheme 의 semanticTokens 에서 왔다. `_dark`, `_light`, `_rtl`, `_ltr`, `_mediaReduceMotion`, `_hover`, `focus` 등을 이용할 수 있음.
+
+브레이크포인트 관련
+
+```tsx
+const breakpoints = {
+  sm: '30em',
+  md: '48em',
+  lg: '62em',
+  xl: '80em',
+  '2xl': '96em',
+}
+
+<Box bg='red.200' w={[300, 400, 500]}> {/* 각각 sm, md, lg이상 이런 순서로 적용됩니다! */}
+  This is a box
+</Box>
+```
+
