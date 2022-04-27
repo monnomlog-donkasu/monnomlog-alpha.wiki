@@ -107,3 +107,7 @@ const breakpoints = {
 
 컬러 테마 만들기: Tools like Themera, Smart Swatch, Coolors or Palx are available to generate these palettes.
 
+## 전략
+
+전략을 어떻게 짤 것인가? 일단 느낀 점은 커스터마이징 할 수 있는 방법이 너무 다양해서, 목적에 따라 전략을 나눠야 할 필요성을 느낀다. 중구난방 코드가 될 가능성이 높음.
+
