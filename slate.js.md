@@ -15,7 +15,7 @@
 
 ## 다른 블록으로 전환
 
-```typescript-react
+```tsx
 <button
   type="button"
   onClick={() => {
