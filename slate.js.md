@@ -1,0 +1,14 @@
+## 이벤트 기반으로 어떤 slate 노드인지 알아내는 로직
+
+```typescript
+      event.preventDefault();
+      const resultEntry = Editor.above<ElementNode>(editor, {
+        at: ReactEditor.findEventRange(editor, event),
+        match: (n) => Editor.isBlock(editor, n),
+      });
+      if (resultEntry) {
+        // setContextMenuAnchorPoint({ x: event.clientX, y: event.clientY });
+        // setContextMenuVisible(true);
+        // setContextMenuPath(resultEntry[1]);
+      }
+```
