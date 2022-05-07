@@ -12,3 +12,44 @@
         // setContextMenuPath(resultEntry[1]);
       }
 ```
+
+## 다른 블록으로 전환
+
+```typescript-react
+<button
+  type="button"
+  onClick={() => {
+    if (contextMenuPath) {
+      Transforms.setNodes<ElementNode>(
+        editor,
+        {
+          type: "CODE_BLOCK",
+        },
+        {
+          at: contextMenuPath,
+        }
+      );
+    }
+  }}
+>
+  코드블록으로 전환
+</button>
+<button
+  type="button"
+  onClick={() => {
+    if (contextMenuPath) {
+      Transforms.setNodes<ElementNode>(
+        editor,
+        {
+          type: "PARAGRAPH",
+        },
+        {
+          at: contextMenuPath,
+        }
+      );
+    }
+  }}
+>
+  문단으로 전환
+</button>
+```
