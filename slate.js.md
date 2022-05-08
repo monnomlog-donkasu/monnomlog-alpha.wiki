@@ -53,3 +53,26 @@
   문단으로 전환
 </button>
 ```
+
+## 삽입하기
+
+```tsx
+export function insertSomeWords(editor: Editor) {
+  Transforms.insertText(editor, "some words", {
+    at: {
+      anchor: { path: [0, 0], offset: 0 },
+      focus: { path: [0, 0], offset: 3 },
+    },
+  });
+}
+
+export function insertSomeWords2(editor: Editor) {
+  Transforms.insertText(editor, "some words", {
+    at: {
+      path: [0, 0],
+      offset: 0,
+    },
+  });
+}
+
+```
